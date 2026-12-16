@@ -47,6 +47,16 @@ adb logcat -c || true
 
 status=0
 ./gradlew --stacktrace :app:connectedDebugAndroidTest || status=$?
+if [[ $status -ne 0 ]]; then
+  # The nightly fails now and then when a print job stalls on the CI emulator, and the same code
+  # passes on the next run (Dec 2026). Run once more so a stall doesn't block a release, but keep
+  # the first failure's report so the stall stays visible.
+  echo "::warning::First e2e attempt failed (status $status); retrying once"
+  mkdir -p "$out/first-attempt"
+  cp app/build/outputs/androidTest-results/connected/debug/*.xml "$out/first-attempt/" 2>/dev/null || true
+  status=0
+  ./gradlew --stacktrace :app:connectedDebugAndroidTest || status=$?
+fi
 
 kill $watcher 2>/dev/null || true
 adb pull /data/local/tmp/e2e "$out/" || true
