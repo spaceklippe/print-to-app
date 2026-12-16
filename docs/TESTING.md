@@ -85,6 +85,8 @@ What the CI runs established:
 
 Local result (Dec 1, 2026): the test **passes** on an Android Studio emulator (`Medium_Phone_API_37.0`, Android 17) with `.\gradlew.bat connectedDebugAndroidTest`, in about 40 seconds. That shows the flow works on that one emulator; the stall was seen on GitHub's CI emulators (API 34 to 36, google_apis x86_64), and its cause was found on Dec 6 (above). Run it on an emulator only, never on a personal phone: its setup clears the system's list of disabled print services and grants permissions, and it failed on the Pixel 6 Pro (not diagnosed, and not worth chasing). Run with one device connected: with two, Gradle runs the tests on both at once.
 
+`scripts/run-e2e.sh` runs the instrumented tests a second time if the first run fails (Dec 16, 2026: four of eight runs since the Material 3 redesign failed with a stalled print job or a slow emulator launch, and the same commit passed on re-run). The first attempt's result XML is kept in `build/e2e/first-attempt/` and a workflow warning shows in the run, so a flake that needed the retry is still visible.
+
 The nightly schedule in `e2e.yml` is back on (Dec 6, 2026; 2:23 Toronto time, `main` only). A failed nightly run shows in the Actions tab and in GitHub's failed-workflow email; start a run by hand from Actions → **End-to-end (emulator)** → **Run workflow**.
 
 # Device testing
