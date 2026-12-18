@@ -1,0 +1,1 @@
+Redesigned in Material 3, with a refreshed look in light and dark mode and dynamic colour on Android 12 and later. The Delete all message now reads correctly for a single saved PDF. Still no internet access; notifications are the only permission.
